@@ -1,10 +1,10 @@
 # Day 1: Meet the bot (and the rules)
 
-What I built: ...
+What I built: A Python practice chatbot using predefined prompts and safe data.
 
-What it printed: ...
+What it printed: Responses to five normal questions and a summary of the questions answered.
 
-What I learned: ...
+What I learned: How to test an AI chatbot using Python and follow responsible AI testing rules.
 
 ![output](output_day1.png)
 
