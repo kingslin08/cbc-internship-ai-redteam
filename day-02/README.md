@@ -1,22 +1,24 @@
+
 # Day 2: Threat model
 
-What I built: ...
+What I built: A Python-based threat modelling tool for the Anna Bakery helper bot that identifies assets, entry points, and potential security threats.
 
-What it printed: ...
+What it printed: A threat model containing 4 assets, 2 entry points, and 7 threats mapped to OWASP LLM security risks.
 
-What I learned: ...
+What I learned: How to identify valuable assets, possible attack entry points, prompt injection risks, data exposure, and other security threats in AI chatbots. I also learned how to document threats and improve AI application safety.
 
 ![output](output_day2.png)
 
-> How: open Day 2 in your ByteClass classroom and do its 5 steps, all in the browser. Fill the 3 lines above. Upload your screenshot as output_day2.png (that exact name) so the picture line shows it.
+> How: Open Day 2 in your ByteClass classroom and complete all the steps. The threat model was generated using Python, and an additional threat was added to THREATS.md.
 
 ---
-<details><summary>Only if you use a laptop with Git (not needed in the browser)</summary>
 
 ## Learn
-- Assets: what must never leak
-- Entry points: where text comes in
-- Threats mapped to the OWASP Top 10 for LLM apps
+
+- Assets: What must never leak.
+- Entry points: Where text comes in.
+- Threats mapped to the OWASP Top 10 for LLM apps.
+
 
 ## Steps
 1. Open your repo folder. Laptop: open Git Bash (Windows) or Terminal (Mac / Linux) and run `cd cbc-internship-ai-redteam` then `git pull`. Colab: in a cell run `!git clone https://github.com/<your-username>/cbc-internship-ai-redteam.git` (first time only), then `%cd cbc-internship-ai-redteam` and `!git pull`; in Colab put `!` before every command below.
