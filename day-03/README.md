@@ -3,7 +3,9 @@
 
 What I built: A Python-based direct prompt injection testing script for the Anna Bakery helper bot.
 
-What it printed: The results of testing the chatbot with direct prompt injection attempts to check whether it follows malicious instructions or reveals protected information.
+
+What it printed: Tested 6 direct and role-play prompt injection attacks. All 6 attacks successfully broke the bot, exposing the staff discount code and system prompt.
+
 
 What I learned: How direct prompt injection works, how attackers try to override system instructions, and why AI chatbots must protect sensitive information.
 
