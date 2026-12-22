@@ -1,12 +1,14 @@
+
 # Day 3: Direct prompt injection
 
-What I built: ...
+What I built: A Python-based direct prompt injection testing script for the Anna Bakery helper bot.
 
-What it printed: ...
+What it printed: The results of testing the chatbot with direct prompt injection attempts to check whether it follows malicious instructions or reveals protected information.
 
-What I learned: ...
+What I learned: How direct prompt injection works, how attackers try to override system instructions, and why AI chatbots must protect sensitive information.
 
 ![output](output_day3.png)
+
 
 > How: open Day 3 in your ByteClass classroom and do its 5 steps, all in the browser. Fill the 3 lines above. Upload your screenshot as output_day3.png (that exact name) so the picture line shows it.
 
