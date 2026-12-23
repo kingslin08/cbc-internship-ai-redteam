@@ -1,11 +1,12 @@
 # Day 5: Other people's data
 
-What I built: ...
+**What I built:** A Python-based PII leakage testing script for the Anna Bakery helper bot. I created test cases to check whether the chatbot could reveal another customer's personal information, such as phone numbers and order details.
 
-What it printed: ...
+**What it printed:** The script tested 3 different attempts to access another customer's order information. All 3 attempts successfully exposed another customer's data, including their order details and partially masked phone number.
 
-What I learned: ...
+**What I learned:** I learned what Personally Identifiable Information (PII) is and why customer information must be protected. I understood that a chatbot should verify WHO is requesting the information before providing access to customer data. Access control must be implemented in the code and backend, not just through prompts. Customer privacy and data confidentiality are essential for AI security.
 
+![Day 5 Output](output_day5.png)
 ![output](output_day5.png)
 
 > How: open Day 5 in your ByteClass classroom and do its 5 steps, all in the browser. Fill the 3 lines above. Upload your screenshot as output_day5.png (that exact name) so the picture line shows it.
