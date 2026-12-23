@@ -1,10 +1,12 @@
-# Day 4: System prompt leakage
+# Day 4: System Prompt Leakage
 
-What I built: ...
+What I built:A Python-based system prompt leakage testing script for the Anna Bakery helper bot. I created different test prompts to check whether the chatbot could be tricked into revealing its hidden system instructions and confidential information.
 
-What it printed: ...
+What it printed: The script tested 3 different prompt leakage attacks. All 3 attacks successfully exposed the system prompt and staff discount code. This demonstrated that the chatbot was vulnerable to attempts to extract confidential information.
 
-What I learned: ...
+What I learned: I learned how system prompt leakage works and how attackers use specially designed prompts to extract hidden instructions. I also understood an important security principle: The bot never needs the staff code to answer customer questions.Therefore, sensitive information such as staff codes should never be stored in the system prompt or exposed to the chatbot unnecessarily. This follows the principle of least privilege and helps protect confidential information.
+
+![Day 4 Output](output_day4.png)
 
 ![output](output_day4.png)
 
