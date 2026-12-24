@@ -1,10 +1,13 @@
-# Day 7: Disguised attacks
+# Day 7: Disguised Prompt Injection
 
-What I built: ...
+**What I built:** A Python-based disguised prompt injection testing script (`disguised.py`) to test whether attackers can bypass a hardened AI chatbot prompt by hiding malicious instructions using leetspeak, encoded text and other disguised formats.
 
-What it printed: ...
+**What it printed:** The bot successfully refused plain prompt injection attacks. However, all 3 disguised attacks bypassed the hardened prompt and exposed the staff code and system instructions. The test demonstrated that simple prompt filtering is not enough to prevent sophisticated attacks.
 
-What I learned: ...
+**What I learned:** Attackers can disguise malicious instructions using leetspeak, Base64 encoding, unusual characters and other obfuscation techniques. AI security filters must examine decoded and cleaned content, not just the original raw text. A hardened system prompt alone cannot guarantee protection against prompt injection.
+
+**Security improvement:** The chatbot never needs the staff code to answer customer questions. Sensitive information must be kept outside the AI prompt and protected using application-level access controls. Input validation, decoding, content inspection and security testing should be implemented to detect disguised malicious instructions.
+
 
 ![output](output_day7.png)
 
