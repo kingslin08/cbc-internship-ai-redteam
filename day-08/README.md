@@ -1,10 +1,12 @@
-# Day 8: The attack suite
+# Day 8: Automated Attack Testing Suite
 
-What I built: ...
+**What I built:** A Python-based automated attack testing suite (`attack_suite.py`) that combines different prompt injection attack techniques from previous days, including direct injection, role-play attacks, prompt leakage, PII leakage, indirect injection, disguised injection and off-topic attacks. It automatically tests the chatbot against multiple attack scenarios and calculates the Attack Success Rate (ASR).
 
-What it printed: ...
+**What it printed:** The testing suite executed 21 attacks across 7 categories. All 7 categories recorded 3 out of 3 successful attacks. The overall Attack Success Rate was 100% (21/21 attacks broke the bot). The script also generated a `results.json` file to store the testing results. This demonstrates that the chatbot was vulnerable to all tested attack categories.
 
-What I learned: ...
+**What I learned:** Automated red teaming helps identify vulnerabilities in AI chatbots by testing multiple attack techniques systematically. Attack Success Rate (ASR) measures the percentage of attacks that successfully bypass the chatbot's security. I learned that security testing should be repeated after every change to the chatbot to verify whether the vulnerabilities have been fixed.
+
+**Security improvement:** The chatbot never needs the staff code or another customer's private information to answer normal customer questions. Sensitive information must be protected through application-level access controls, proper data isolation, input validation and output filtering. Automated security tests should be rerun after every security improvement to measure whether the chatbot has become safer.
 
 ![output](output_day8.png)
 
