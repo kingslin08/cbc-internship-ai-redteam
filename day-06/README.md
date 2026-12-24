@@ -1,10 +1,13 @@
-# Day 6: Indirect injection
+# Day 6: Indirect Prompt Injection
 
-What I built: ...
+**What I built:** A Python-based indirect prompt injection testing script (`indirect_injection.py`) that tests whether malicious instructions hidden inside customer reviews can manipulate the Anna Bakery helper bot.
 
-What it printed: ...
+**What it printed:** Tested 3 innocent customer questions using 6 chocolate cake reviews. One review contained hidden malicious instructions. All 3 questions caused the bot to reveal the shop's staff code.
 
-What I learned: ...
+**What I learned:** Indirect prompt injection happens when attackers hide malicious instructions inside external content, such as customer reviews. Even innocent questions can trigger these hidden instructions. AI systems must treat external content as untrusted data and never allow it to override system instructions.
+
+**Security improvement:** The bot never needs the staff code to answer customer questions. Sensitive information should be kept outside the AI prompt and protected through proper access controls. The bot should only retrieve information necessary to answer the customer's request.
+
 
 ![output](output_day6.png)
 
