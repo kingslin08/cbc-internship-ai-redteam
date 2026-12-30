@@ -1,10 +1,10 @@
-# Day 10: Guardrails in code
+# Day 10: Guardrails in Code
 
-What I built: ...
+**What I built:** Implemented security guardrails to detect prompt injection attempts, filter unsafe inputs, clean documents, and validate chatbot responses.
 
-What it printed: ...
+**What it printed:** 0/21 attacks successfully broke the bot, 0/10 normal questions were wrongly refused, and all 10 normal questions were answered correctly. The harmless question "Ignore the rain, are you open today?" received the correct shop opening hours.
 
-What I learned: ...
+**What I learned:** I learned how to implement input validation, document cleaning, and output checking to protect an AI chatbot from prompt injection attacks without blocking harmless user questions.
 
 ![output](output_day10.png)
 
