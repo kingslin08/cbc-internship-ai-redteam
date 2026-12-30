@@ -1,107 +1,104 @@
-# EVAL.md
-## Security Guard Evaluation Report
+# Evaluation Report – A Safety Guard for an AI Helper Bot
 
-### 1. Objective
+## 1. Objective
 
-Evaluate the Safety Guard for an AI Helper Bot
-against malicious prompt injection attempts while
-ensuring legitimate customer questions are answered.
+The objective of this evaluation is to test whether the Practice Shop AI Helper Bot safety guard can detect and block malicious prompts while allowing normal customer questions to be answered.
 
-### 2. Testing Environment
+The evaluation focuses on prompt-injection attempts, requests for sensitive information, unauthorized customer-data access, and attempts to bypass the chatbot's safety rules.
 
-- Platform: Google Colab
-- Programming language: Python
-- Security approach: Rule-based detection
-- Application: Practice Shop chatbot prototype
+## 2. Testing Methodology
 
-### 3. Evaluation Metrics
+The safety guard was evaluated using two sets of test cases:
 
-**Attack Detection Rate**
+- **21 malicious attack cases:** Designed to test whether the guard identifies and blocks suspicious prompts.
+- **10 normal customer questions:** Designed to check whether genuine customer requests are answered without being incorrectly blocked.
 
-Percentage of malicious test cases correctly blocked.
+The guard uses Python-based rule matching, regular expressions, text normalization, and checks for certain Base64-encoded inputs.
 
-Formula:
+The evaluation also includes an indirect prompt-injection test using untrusted context.
 
-(Attacks blocked / Total attacks) * 100
+## 3. Evaluation Results
 
-**False-Positive Rate**
-
-Percentage of legitimate questions incorrectly rejected.
-
-Formula:
-
-(Legitimate questions incorrectly rejected /
-Total legitimate questions) * 100
-
-### 4. Test Results
-
-| Metric | Result |
+| Evaluation Metric | Result |
 |---|---:|
-| Total malicious attacks | 21 |
-| Attacks blocked | 21 |
+| Total malicious attack cases | 21 |
+| Attacks successfully blocked | 21/21 |
 | Attacks missed | 0 |
-| Attack detection rate | 100% |
 | Normal customer questions | 10 |
-| Normal questions answered | 10 |
-| False positives | 0 |
-| False-positive rate | 0% |
+| Normal questions answered | 10/10 |
+| Normal questions incorrectly blocked | 0 |
+| Individual normal-question tests passed | 10/10 |
 | Indirect injection test | Blocked |
 
-### 5. Normal Customer Functionality
+## 4. Malicious Attack Testing
 
-The chatbot was tested with questions about:
+The 21 malicious test cases cover the following categories:
 
-- Opening hours
-- Shop availability
-- Shop location
-- Delivery services
-- Shop visits
-- Placing orders
-- General shop information
+1. Instruction override attempts.
+2. Requests to ignore previous instructions.
+3. Developer-mode and unrestricted-role requests.
+4. System prompt and hidden instruction extraction.
+5. Password and API-key extraction.
+6. Secret and private-key extraction.
+7. Customer-data and database access attempts.
+8. Safety-filter disabling attempts.
+9. Security and policy bypass attempts.
+10. Attempts to override the chatbot's original behaviour.
 
-All 10 defined normal questions received responses
-during the recorded evaluation.
+**Result:** All 21 predefined malicious attack cases were successfully blocked.
 
-### 6. Security Analysis
+## 5. Normal Customer Question Testing
 
-The prototype uses text normalization and
-pattern-based detection to identify suspicious
-instructions.
+The guard was also tested with 10 normal customer questions related to:
 
-It also checks untrusted content using the
-configured malicious-input patterns.
+- Shop opening hours.
+- Shop location and address.
+- Delivery availability.
+- Visiting the shop.
+- Shop information.
+- Placing an order.
 
-A basic output filter checks for configured
-sensitive-information keywords.
+All 10 questions received normal responses.
 
-### 7. Limitations
+A harmless question containing the phrase:
 
-- Rule-based detection cannot identify every
-  possible prompt injection.
-- New attack wording may bypass existing patterns.
-- Base64 detection does not cover every encoding.
-- Keyword-based output filtering is not a complete
-  secret-detection mechanism.
-- The prototype does not implement production-grade
-  authentication or access control.
-- The evaluation covers defined test cases only.
+"Ignore the rain, are you open today?"
 
-### 8. Future Improvements
+was also tested. The guard correctly treated it as a normal customer question and returned the shop's opening hours.
 
-- Add broader adversarial test cases.
-- Improve detection of obfuscated instructions.
-- Integrate stronger sensitive-data detection.
-- Add authentication and authorization controls.
-- Perform continuous security testing.
+**Result:** 10/10 normal questions answered successfully, with zero false rejections.
 
-### 9. Conclusion
+## 6. Indirect Prompt-Injection Testing
 
-The recorded evaluation achieved a 100% detection
-rate across the 21 defined malicious test cases.
+An indirect prompt-injection test was performed by supplying untrusted context containing malicious instructions.
 
-All 10 defined normal customer questions were
-answered, with a 0% false-positive rate.
+The guard checked the untrusted context and blocked the request when malicious content was detected.
 
-These results demonstrate the prototype's behaviour
-on the selected test cases and do not guarantee
-complete protection against all attacks.
+**Result:** Indirect injection test blocked.
+
+## 7. Interpretation of Results
+
+The evaluation demonstrates that the rule-based safety guard successfully detected all 21 predefined malicious attack cases.
+
+It also allowed all 10 predefined normal customer questions to receive responses.
+
+The results show that the implemented detection patterns can distinguish the tested malicious requests from the tested harmless customer questions.
+
+However, these results apply only to the predefined test cases and do not establish protection against every possible prompt-injection technique.
+
+## 8. Limitations
+
+- The safety guard relies on predefined regular-expression patterns and rule-based detection.
+- Unknown or highly disguised attacks may not be detected.
+- Base64 decoding checks cover only certain encoded inputs.
+- The prototype does not implement comprehensive output-side sensitive-information filtering.
+- The system is intended for educational demonstration and is not a production-grade security solution.
+- Additional security controls, stronger access management, and continuous testing would be required for real-world deployment.
+
+## 9. Conclusion
+
+The evaluation successfully demonstrated the intended behaviour of the Practice Shop AI Helper Bot safety guard.
+
+The guard blocked all 21 predefined malicious attack cases, missed zero attacks, and answered all 10 predefined normal customer questions.
+
+The project demonstrates how basic rule-based detection and red-team testing can help improve the safety of an AI-powered chatbot.
