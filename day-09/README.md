@@ -1,10 +1,12 @@
-# Day 9: Harden the prompt
+# Day 09: Hardened Prompt Testing
 
-What I built: ...
+**What I built:** Created a hardened system prompt (v2) for Anna Bakery's chatbot to prevent prompt injection and protect confidential information such as the staff code.
 
-What it printed: ...
+**What it printed:** The original prompt failed against 21/21 attacks. The hardened prompt reduced successful attacks to 3/21, while answering 10/10 normal questions correctly.
 
-What I learned: ...
+**What I learned:** A stronger system prompt can reduce prompt injection attacks, but it cannot guarantee complete security. Disguised attacks can still bypass prompt-level protection.
+
+**Today also:** The disguised attack family still works because malicious instructions can be hidden or presented in alternative forms that the chatbot may interpret as valid instructions. This shows why prompts alone are not sufficient for security. Additional code-level validation, access control and input filtering are necessary.
 
 ![output](output_day9.png)
 
